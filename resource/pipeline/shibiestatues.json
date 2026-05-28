@@ -1,0 +1,51 @@
+{
+    "shibiestatues": {
+        "next": [
+            "DoubleTemplateCheck",
+            "have_backed"],
+        "timeout": -1
+    },
+    "DoubleTemplateCheck": {
+        "recognition": "And",
+        "all_of": [
+            {
+                "sub_name": "outer_frame",
+                "recognition": "TemplateMatch",
+                "template": "liuche.png",
+                "threshold": 0.7
+            },
+            {
+                "recognition": "TemplateMatch",
+                "template": "fanhui.png",
+                "roi": "outer_frame",
+                "roi_offset": [0, 0, 0, 20],
+                "threshold": 0.7
+            }
+        ],
+        "box_index": 0,
+        "action": "Click",
+        "target": true,
+        "target_offset": [
+            -8,
+            -8,
+            16,
+            16
+        ],
+        "contact": 0,
+        "pressure": 1,
+        "timeout": -1,
+        "post_delay": 200
+    },
+    "have_backed": {
+        //检测是否已经直接回家了已经
+        "recognition": "TemplateMatch",
+        "template": "liuche.png",
+        "inverse": true,  // ← 添加这行反转识别结果
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "post_delay": 1500,
+        "timeout": -1
+    }
+}
+
+

@@ -1,0 +1,234 @@
+{
+    "findiamond": {
+        "next": [
+            "ZoomIn"],
+    },
+    "ZoomIn": {
+    "action": "TouchDown",
+    "target": [500, 300],
+    "contact": 0,
+    "next": ["SecondFingerDown", "PinchIn", "ReleaseFingers"]
+  },
+  "SecondFingerDown": {
+    "action": "TouchDown",
+    "target": [520, 300],
+    "contact": 1,
+    "next": ["PinchIn", "ReleaseFingers"]
+  },
+  "PinchIn": {
+    "action": "TouchMove",
+    "target": [495, 300],
+    "contact": 0,
+    "next": ["MoveSecondFinger", "ReleaseFingers"]
+  },
+  "MoveSecondFinger": {
+    "action": "TouchMove",
+    "target": [515, 300],
+    "contact": 1,
+    "next": ["ReleaseFingers"]
+  },
+  "ReleaseFingers": {
+    "action": "TouchUp",
+    "contact": 0,
+    "next": ["TouchUp2"]
+  },
+  "TouchUp2": {
+    "action": "TouchUp",
+    "contact": 1,
+    "next": ["findzhuzha"]
+  },
+  "findzhuzha": {
+    "recognition": "TemplateMatch",
+    "template": ["驻扎.png"],
+    "threshold": 0.65,
+    "action": "Click",
+    "target_offset": [-15, -15, 0, 0],
+    "anchor": "ZhuzhaAnchor",
+    "post_delay": 1500,
+    "next": ["SearchDiamond"]
+},
+    "findzhuzha1": {
+    "recognition": "TemplateMatch",
+    "template": ["驻扎.png"],
+    "threshold": 0.65,
+    "action": "Click",
+    "target_offset": [-15, -15, 0, 0],
+    "anchor": "ZhuzhaAnchor",
+    "post_delay": 1500,
+    "next": ["findxingjun"]
+},
+    "findcaiji": {
+    "recognition": "TemplateMatch",
+    "template": ["caiji.png"],
+    "threshold": 0.65,
+    "action": "Click",
+    "target_offset": [-15, -15, 15, 15],
+    "post_delay": 1500,
+      "next": ["findzhuzha1"]
+},
+   "findxingjun": {
+    "recognition": "TemplateMatch",
+    "template": ["xingjun.png"],
+    "threshold": 0.65,
+    "action": "Click",
+    "target_offset": [-15, -15, 15, 15],
+    "post_delay": 1500
+},
+  "SearchDiamond": {
+    "next": ["findbigdiamond", "DragToTopLeft"],
+    "timeout": 1000,
+    "on_error": ["ClickZhuzhaAnchor1"]
+  },
+  "findbigdiamond": {
+    "recognition": "TemplateMatch",
+    "template": ["diamond1.png", "diamond.png"],
+    "threshold": 0.65,
+    "roi": [133, 113, 1033, 500],
+    "action": "Click",
+    "post_delay": 1500,
+    "next": ["findcaiji"]
+},
+  "DragToTopLeft": {
+    "action": "Swipe",
+    "begin": [540, 360, 40, 40],
+    "end": [200, 100, 40, 40],
+    "duration": 500,
+    "next": ["SearchDiamond"],
+    "max_hit": 3
+  },
+     "ClickZhuzhaAnchor1": {
+        "action": "Click",
+        "target": "[Anchor]ZhuzhaAnchor",
+        "post_delay": 1000,
+        "next": ["SearchDiamond1"]
+    },
+  "SearchDiamond1": {
+    "next": ["findbigdiamond", "DragToTop"],
+    "timeout": 1000,
+    "on_error": ["ClickZhuzhaAnchor2"]
+  },
+  "DragToTop": {
+    "action": "Swipe",
+    "begin": [540, 360, 40, 40],
+    "end": [540, 100, 40, 40],
+    "duration": 500,
+    "next": ["SearchDiamond1"],
+    "max_hit": 3
+  },
+   "ClickZhuzhaAnchor2": {
+        "action": "Click",
+        "target": "[Anchor]ZhuzhaAnchor",
+        "post_delay": 1000,
+        "next": ["SearchDiamond2"]
+    },
+  "SearchDiamond2": {
+    "next": ["findbigdiamond", "DragToTopRight"],
+    "timeout": 1000,
+    "on_error": ["ClickZhuzhaAnchor3"]
+  },
+  "DragToTopRight": {
+    "action": "Swipe",
+    "begin": [540, 360, 40, 40],
+    "end": [880, 100, 40, 40],
+    "duration": 500,
+    "next": ["SearchDiamond2"],
+    "max_hit": 3
+  },
+   "ClickZhuzhaAnchor3": {
+        "action": "Click",
+        "target": "[Anchor]ZhuzhaAnchor",
+        "post_delay": 1000,
+        "next": ["SearchDiamond3"]
+    },
+  "SearchDiamond3": {
+    "next": ["findbigdiamond", "DragToRight"],
+    "timeout": 1000,
+    "on_error": ["ClickZhuzhaAnchor4"]
+  },
+  "DragToRight": {
+    "action": "Swipe",
+    "begin": [540, 360, 40, 40],
+    "end": [880, 360, 40, 40],
+    "duration": 500,
+    "next": ["SearchDiamond3"],
+    "max_hit": 3
+  },
+  "ClickZhuzhaAnchor4": {
+        "action": "Click",
+        "target": "[Anchor]ZhuzhaAnchor",
+        "post_delay": 1000,
+        "next": ["SearchDiamond4"]
+    },
+  "SearchDiamond4": {
+    "next": ["findbigdiamond", "DragToBottomRight"],
+    "timeout": 1000,
+    "on_error": ["ClickZhuzhaAnchor5"]
+  },
+  "DragToBottomRight": {
+    "action": "Swipe",
+    "begin": [540, 360, 40, 40],
+    "end": [880, 620, 40, 40],
+    "duration": 500,
+    "next": ["SearchDiamond4"],
+    "max_hit": 3
+  },
+  "ClickZhuzhaAnchor5": {
+        "action": "Click",
+        "target": "[Anchor]ZhuzhaAnchor",
+        "post_delay": 1000,
+        "next": ["SearchDiamond5"]
+    },
+  "SearchDiamond5": {
+    "next": ["findbigdiamond", "DragToBottom"],
+    "timeout": 1000,
+    "on_error": ["ClickZhuzhaAnchor6"]
+  },
+  "DragToBottom": {
+    "action": "Swipe",
+    "begin": [540, 360, 40, 40],
+    "end": [540, 620, 40, 40],
+    "duration": 500,
+    "next": ["SearchDiamond5"],
+    "max_hit": 3
+  },
+   "ClickZhuzhaAnchor6": {
+        "action": "Click",
+        "target": "[Anchor]ZhuzhaAnchor",
+        "post_delay": 1000,
+        "next": ["SearchDiamond6"]
+    },
+  "SearchDiamond6": {
+    "next": ["findbigdiamond", "DragToBottomLeft"],
+    "timeout": 1000,
+    "on_error": ["ClickZhuzhaAnchor7"]
+  },
+  "DragToBottomLeft": {
+    "action": "Swipe",
+    "begin": [540, 360, 40, 40],
+    "end": [200, 620, 40, 40],
+    "duration": 500,
+    "next": ["SearchDiamond6"],
+    "max_hit": 3
+  },
+   "ClickZhuzhaAnchor7": {
+        "action": "Click",
+        "target": "[Anchor]ZhuzhaAnchor",
+        "post_delay": 1000,
+        "next": ["SearchDiamond7"]
+    },
+  "SearchDiamond7": {
+    "next": ["findbigdiamond", "DragToLeft"],
+    "timeout": 1000,
+    "on_error": ["SearchDiamond"]
+  },
+  "DragToLeft": {
+    "action": "Swipe",
+    "begin": [540, 360, 40, 40],
+    "end": [200, 360, 40, 40],
+    "duration": 500,
+    "next": ["SearchDiamond7"],
+    "max_hit": 3
+  }
+}
+
+

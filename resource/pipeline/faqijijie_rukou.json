@@ -1,0 +1,127 @@
+{      
+    "faqijijie_rukou": {
+        "next": ["Image1_Click", "FixedClick77"]
+    },      
+    "Image1_Click": {    
+        "recognition": "TemplateMatch",    
+        "template": "fangda.png",    
+        "action": "Click",    
+        "target": true,  
+        "target_offset": [-10, -10, 20, 20],  
+        "roi": [0, 580, 130, 140],    
+        "threshold": 0.67,    
+        "post_delay": 2500,  
+        "next": ["FixedClick77"]  // 识别成功后跳转到固定点击
+    },  
+    "FixedClick77": {
+        "recognition": "DirectHit",  
+        "action": "Click",  
+        "target": [68, 549],  
+        "target_offset": [-10, -10, 20, 20],  
+        "post_delay": 1500,   
+        "next": ["daorxiao"]  // 固定点击后执行OCR  
+    },
+   "daorxiao": {  //判断寨子是否为5级
+        "action": "DoNothing",  
+        "next": ["xiaojiance","dajiance","sousuozzClick"]  
+    } ,
+    "black_text_filter": {
+        "recognition": "ColorMatch",
+        "method": 4,
+        "lower": [[0, 0, 0]],
+        "upper": [[145, 145, 145]],
+        "roi": [60, 200, 421, 332]
+        // 不需要 next 字段
+    },
+	"xiaojiance": {  
+        "recognition": "OCR",   
+        "expected": "[0]",
+        "action": "Click",  
+       "target": [447, 386],  // 修改为固定坐标点击  
+       "target_offset": [-5, -5, 10, 10],  
+       "contact": 0,  
+	"roi": [60, 200, 421, 332],
+       "color_filter": "black_text_filter",
+      "pressure": 1,  
+      "post_delay": 1500, 
+        "next": ["daorxiao"]  
+    }  ,
+	"dajiance": {  
+        "recognition": "OCR",   
+        "expected": ["2","3","4","5","6","7","8","9"],
+        "action": "Click",  
+       "target": [96, 389],  // 修改为固定坐标点击  
+       "target_offset": [-5, -5, 10, 10],  
+       "contact": 0,  
+	  "roi": [60, 200, 421, 332],
+       "color_filter": "black_text_filter",
+      "pressure": 1,  
+      "post_delay": 1500, 
+        "next": ["daorxiao"]  
+    } ,
+    "sousuozzClick": {    
+        "recognition": "OCR",    
+        "expected": ["搜索"],    
+        "action": "Click",    
+        "target": true,    
+        "target_offset": [-8, -8, 16, 16],    
+        "contact": 0,    
+        "pressure": 1,  
+        "post_delay": 1500, // 演示延迟  
+  	 "next": ["pulszzClick","jijiezzClick"] 
+    },
+"pulszzClick": {  
+    "recognition": "OCR",  
+    "expected": ["暂未找到", "符合条件", "城市附近", "您的"],  
+    "action": "Click",  
+    "target": [447, 386],  // 修改为固定坐标点击  
+    "target_offset": [-8, -8, 16, 16],  
+    "contact": 0,  
+    "pressure": 1,  
+    "post_delay": 1500,  
+    "next": ["sousuozzClick"]  // 移除多余的逗号  
+},
+  "jijiezzClick": {    
+      "recognition": "TemplateMatch",    
+        "template": "jijie.png",    
+        "action": "Click",
+        "target": true,  
+        "target_offset": [-10, -10, 10, 10],
+        "threshold": 0.67,    
+       "post_delay": 1500,  
+    	"next": ["have_jijie","jijiezzClick2"]  // 识别成功后跳转到固定点击
+    },
+  "have_jijie": {//检测是否已经被集结了
+    "recognition": "OCR",
+    "expected": ["该", "目标"],
+    "action": "DoNothing",
+    "post_delay": 1500,
+    "next": ["FixedClick77"]  // 移除多余的逗号
+},
+  "jijiezzClick2": {    
+      "recognition": "TemplateMatch",    
+        "template": "jijie2.png",    
+        "action": "Click",    
+        "target": true,  
+        "target_offset": [-10, -10, 20, 20],  
+        "threshold": 0.67,    
+        "post_delay": 2500,  
+    	"next": ["FixedClick1"]  // 识别成功后跳转到固定点击 
+    },
+ 	"FixedClick1": {  
+        "recognition": "DirectHit",  
+        "action": "Click",  
+        "target": [1103, 592],  
+        "target_offset": [-5, -5, 5, 5],  
+        "post_delay":2500,  
+        "next": ["FixedClick2"]  // 固定点击后执行OCR  
+    },  
+   "FixedClick2": {  
+        "recognition": "DirectHit",  
+        "action": "Click",  
+        "target": [934, 631],  
+        "target_offset": [-10, -10, 20, 20],  
+        "post_delay": 2500,
+       // "next": ["sousuozzClick"]  // 固定点击后执行OCR  
+    },  
+}

@@ -1,0 +1,156 @@
+{
+    "StartInfrast": {
+        "next": ["shibistatus"]
+    },
+    "shibistatus": {
+        "recognition": "TemplateMatch",
+        "template": "liuche.png",
+        "action": "Click",
+        "target": true,
+        "target_offset": [-10, -10, 20, 20],
+        "threshold": 0.67,
+        "post_delay": 2500
+    }
+}
+
+
+
+
+
+
+//{
+//    "StartInfrast": {
+//        "next": ["shibistatus"]
+//    },
+//    "shibistatus": {//识别状态是否回家
+//        "recognition": "TemplateMatch",
+//        "template": "liuche.png",
+//        "action": "Click",
+//        "target": true,
+//        "target_offset": [-10, -10, 20, 20],
+//        "threshold": 0.67,
+//        "post_delay": 2500,
+//        //"next": ["shibieid"]  // 识别成功后跳转到固定点击
+//   },
+//        "shibieid": {//识别配对id
+//        "recognition": "OCR",
+//        "expected": ["填1"],
+//        "action": "Click",
+//        "target": true,
+//        "target_offset": [-8, -8, 16, 16],
+//        "contact": 0,
+//        "pressure": 1,
+//        "post_delay": 2500, // 演示延迟
+//  	  "next": ["FixedClick"]
+//    },
+//    "FixedClick": {
+//        "recognition": "DirectHit",
+//        "action": "Click",
+//        "target": [564, 439],
+//        "target_offset": [-10, -10, 20, 20],
+//        "post_delay": 3000,
+//        "next": ["chuanjianbuduiClick"]  // 固定点击后执行OCR
+//    },
+//    "chuanjianbuduiClick": {//加入集结创建部队
+//        "recognition": "DirectHit",
+//        "action": "Click",
+//        "target": [1006, 142],
+//        "target_offset": [-10, -10, 20, 20],
+//        "post_delay": 2500,
+//        "next": ["xingjunClick"]  // 固定点击后执行OCR
+//    },
+//     "xingjunClick": {//加入集结创建部队，行军黄色按钮
+//        "recognition": "DirectHit",
+//        "action": "Click",
+//        "target": [930, 636],
+//        "target_offset": [-10, -10, 20, 20],
+//        "post_delay": 2500,
+//        //"next": ["daorxiao"]  // 固定点击后执行OCR
+//    },
+//   "daorxiao": {  //判断寨子是否为5级
+//        "action": "DoNothing",
+//        "next": ["xiaojiance","dajiance","sousuozzClick"]
+//    } ,
+//	"xiaojiance": {
+//        "recognition": "OCR",
+//        "expected": "[0-4]",
+//        "action": "Click",
+//       "target": [447, 386],  // 修改为固定坐标点击
+//       "target_offset": [-5, -5, 10, 10],
+//       "contact": 0,
+//	"roi": [60, 200, 421, 332],
+//      "pressure": 1,
+//      "post_delay": 1500,
+//        "next": ["daorxiao"]
+//    }  ,
+//	"dajiance": {
+//        "recognition": "OCR",
+//        "expected": ["6","7","8","9"],
+//        "action": "Click",
+//       "target": [96, 389],  // 修改为固定坐标点击
+//       "target_offset": [-5, -5, 10, 10],
+//       "contact": 0,
+//	  "roi": [60, 200, 421, 332],
+//      "pressure": 1,
+//      "post_delay": 1500,
+//        "next": ["daorxiao"]
+//    } ,
+//    "sousuozzClick": {
+//        "recognition": "OCR",
+//        "expected": ["搜索"],
+//        "action": "Click",
+//        "target": true,
+//        "target_offset": [-8, -8, 16, 16],
+//        "contact": 0,
+//        "pressure": 1,
+//        "post_delay": 1500, // 演示延迟
+//  	 "next": ["pulszzClick","jijiezzClick"]
+//    },
+//"pulszzClick": {
+//    "recognition": "OCR",
+//    "expected": ["暂未找到", "符合条件", "城市附近", "您的"],
+//    "action": "Click",
+//    "target": [447, 386],  // 修改为固定坐标点击
+//    "target_offset": [-8, -8, 16, 16],
+//    "contact": 0,
+//    "pressure": 1,
+//    "post_delay": 1500,
+//    "next": ["sousuozzClick"]  // 移除多余的逗号
+//},
+//  "jijiezzClick": {
+//      "recognition": "TemplateMatch",
+//        "template": "jijie.png",
+//        "action": "Click",
+//        "target": true,
+//        "target_offset": [-10, -10, 20, 20],
+//        "threshold": 0.67,
+//       "post_delay": 1500,
+//    	"next": ["jijiezzClick2"]  // 识别成功后跳转到固定点击
+//    },
+//  "jijiezzClick2": {
+//      "recognition": "TemplateMatch",
+//        "template": "jijie2.png",
+//        "action": "Click",
+//        "target": true,
+//        "target_offset": [-10, -10, 20, 20],
+//        "threshold": 0.67,
+//        "post_delay": 2500,
+//    	"next": ["FixedClick1"]  // 识别成功后跳转到固定点击
+//    },
+// 	"FixedClick1": {
+//        "recognition": "DirectHit",
+//        "action": "Click",
+//        "target": [1103, 592],
+//        "target_offset": [-5, -5, 5, 5],
+//        "post_delay":2500,
+//        "next": ["FixedClick2"]  // 固定点击后执行OCR
+//    },
+//   "FixedClick2": {
+//        "recognition": "DirectHit",
+//        "action": "Click",
+//        "target": [934, 631],
+//        "target_offset": [-10, -10, 20, 20],
+//        "post_delay": 2500,
+//       // "next": ["sousuozzClick"]  // 固定点击后执行OCR
+//    },
+},
